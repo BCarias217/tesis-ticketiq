@@ -1,0 +1,18 @@
+# Dependencias y compilados
+node_modules/
+build/
+.dart_tool/
+**/ephemeral/
+
+# Secretos: NUNCA se suben
+.env
+*.env
+!.env.example
+env-nuevo.txt
+*firebase-adminsdk*.json
+
+# Archivos subidos por los usuarios y respaldos locales
+producto/backend/uploads/
+_respaldo_*/
+*.log
+local.properties

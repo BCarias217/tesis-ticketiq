@@ -1,0 +1,61 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "TicketIQ API",
+    "version": "1.0.0",
+    "description": "API del sistema de tickets TicketIQ, con clasificación ITIL4"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/tickets": {
+      "get": {
+        "summary": "Listar todos los tickets",
+        "description": "Devuelve todos los tickets ordenados del más reciente al más antiguo",
+        "responses": {
+          "200": {
+            "description": "Lista de tickets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Ticket"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error al consultar la base de datos"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Ticket": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1042 },
+          "titulo": { "type": "string", "example": "Impresora del segundo piso no imprime" },
+          "descripcion": { "type": "string", "example": "La impresora del segundo piso marca error de tóner" },
+          "categoria": { "type": "string", "enum": ["Incidente", "Solicitud de servicio"] },
+          "estado": { "type": "string", "enum": ["Abierto", "En progreso", "Resuelto"] },
+          "impacto": { "type": "string", "enum": ["Alto", "Medio", "Bajo"] },
+          "urgencia": { "type": "string", "enum": ["Alta", "Media", "Baja"] },
+          "prioridad": { "type": "string", "enum": ["Crítica", "Alta", "Media", "Baja"] },
+          "solicitado_por": { "type": "string", "format": "uuid" },
+          "tecnico_asignado": { "type": "string", "format": "uuid", "nullable": true },
+          "creado_en": { "type": "string", "format": "date-time" },
+          "tiempo_respuesta": { "type": "string", "format": "date-time", "nullable": true },
+          "tiempo_resolucion": { "type": "string", "format": "date-time", "nullable": true }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# ============================================================================
+# Pipeline de integración continua (GitHub Actions)
+# Se ejecuta solo en cada push y en cada pull request:
+#   1) instala las dependencias del backend (npm ci)
+#   2) revisa que todos los archivos de JavaScript no tengan errores de sintaxis
+#   3) corre las pruebas automáticas (npm test): seguridad, acceso y prioridad
+# Si algo falla, el check queda en rojo y el cambio no debería unirse a main.
+# ============================================================================
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend · pruebas automáticas
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: producto/backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: producto/backend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Revisar sintaxis
+        run: |
+          for f in $(git ls-files '*.js'); do node --check "$f"; done
+
+      - name: Pruebas automáticas
+        run: npm test

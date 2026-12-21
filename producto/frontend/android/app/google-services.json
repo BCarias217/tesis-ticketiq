@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "531961428072",
+    "project_id": "ticketiq-ed905",
+    "storage_bucket": "ticketiq-ed905.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:531961428072:android:ab346a972eb49bffda23dd",
+        "android_client_info": {
+          "package_name": "com.example.ticketiq_frontend"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBdDwmDOHXR_TQTWiSZC0REs8Tx11zrkSo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
