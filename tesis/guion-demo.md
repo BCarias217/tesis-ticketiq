@@ -1,6 +1,6 @@
 # Guion del demo · TicketIQ
 
-Video sin audio de 6:51 en dos actos. Acto 1: de 0:00 a 3:46 (55 %). Acto 2: de 3:46 a 6:51 (45 %).
+Video sin audio de 6:56 en dos actos. Acto 1: de 0:00 a 3:46 (54 %). Acto 2: de 3:46 a 6:56 (46 %).
 
 ## Acto 1 · Así lo usa tu cliente
 
@@ -40,3 +40,4 @@ Video sin audio de 6:51 en dos actos. Acto 1: de 0:00 a 3:46 (55 %). Acto 2: de 
 | 6:22 | El panel de Render con el servicio ticketiq-api en estado Live | La API corre en Render y se despliega desde la rama main del repositorio público, y su estado Live indica que está en línea | Operación: dónde corre |
 | 6:27 | Las bitácoras (Logs) del servicio en Render | Render guarda la bitácora de la aplicación: cada evento y cada error queda registrado con fecha y hora para poder revisarlo | Operación: bitácoras de errores |
 | 6:38 | Las métricas (Metrics) del servicio en Render | En las métricas se monitorea el uso del servicio y el tráfico de red, para detectar caídas o picos de carga a tiempo | Operación: monitoreo |
+| 6:47 | El script de respaldo en PowerShell y la lista de respaldos con fecha y hora | El script guarda una copia de la base de datos con pg_dump, con fecha y hora, conserva los últimos siete y se ejecuta a diario con el Programador de tareas de Windows | Operación: respaldos |
