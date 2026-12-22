@@ -16,3 +16,7 @@ producto/backend/uploads/
 _respaldo_*/
 *.log
 local.properties
+
+# Respaldos de la base de datos (contienen datos reales)
+respaldos/
+*.dump
